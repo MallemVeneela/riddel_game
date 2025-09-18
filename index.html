@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riddle Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: linear-gradient(165deg, #13547a, #80d0c7);
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      width: min(600px, 90%);
+    }
+    h1 { margin-top: 0; font-size: 22px; }
+    input, button {
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      width: 100%;
+    }
+    input {
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+    }
+    button {
+      background: #3b82f6;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .muted { font-size: 14px; color: white; }
+  </style>
+</head>
+<body>
+  <div class="card" id="app"></div>
+
+  <script>
+    const riddles = [
+      {q: " What has words but never speaks?", a: "book" },
+      {q: " The more you share me, the less I become. What am I?", a: "secret"},
+      {q: " What has a neck but no head?", a: "bottle"},
+      {q: " What can travel around the world while staying in a corner?", a: "stamp"},
+      {q: " What invention lets you look right through a wall?", a: "window"},
+      {q: " The more of me you take away, the larger I get. What am I?", a: "hole"},
+      {q: "I’m always hungry, I must always be fed. The finger I touch will soon turn red. What am I?", a: "fire"},
+      {q: " What can fill a room but takes up no space?", a: "light"},
+      {q: " The more you take from me, the more I leave behind. What am I?", a: "shadow"},
+      {q: " I have cities, but no houses. I have mountains, but no trees. I have water, but no fish. What am I?", a: "map"},
+      {q: "The more you use me, the sharper I get. What am I?", a: "brain"},
+      {q: " The more of me you have, the harder it is to keep me. What am I?", a: "promise"},
+      {q: "I’m always changing, but I’m never gone. What am I?", a: "moon"},
+      {q: " The more of me you take, the more you leave behind wet. What am I?", a: "water"},
+      {q: " I fly without wings, I cry without eyes. Wherever I go, darkness follows me. What am I?", a: "cloud"}
+    ];
+
+    let user = null;
+    let password = null;
+    let score = 0;
+    let index = 0;
+
+    const app = document.getElementById("app");
+
+    function renderLogin() {
+      app.innerHTML = `
+        <h1>🔐 Sign In</h1>
+        <input id="username" type="text" placeholder="👤 Username" />
+        <input id="password" type="password" placeholder="🔑 Password" />
+        <button onclick="login()">🚀 Sign In</button>
+        <p class="muted">No backend — this is just for fun 🙂</p>
+      `;
+    }
+
+    function login() {
+      user = document.getElementById("username").value;
+      password = document.getElementById("password").value;
+      if(user && password){
+        index = 0;
+        score = 0;
+        renderQuestion();
+      } else {
+        alert("⚠️ Enter username and password!");
+      }
+    }
+
+    function renderQuestion() {
+      if (index >= riddles.length) {
+        renderScore();
+        return;
+      }
+      app.innerHTML = `
+        <h1>❓ Question ${index+1} of ${riddles.length}</h1>
+        <p>${riddles[index].q}</p>
+        <input id="answer" type="text" placeholder="✍️ Your answer" />
+        <button onclick="checkAnswer()">✅ Submit</button>
+      `;
+    }
+
+    function checkAnswer() {
+      const ans = document.getElementById("answer").value.trim().toLowerCase();
+      if(ans === riddles[index].a.toLowerCase()) {
+        score++;
+        alert("🎉 Correct!");
+      } else {
+        alert("❌ Wrong! The answer was: " + riddles[index].a);
+      }
+      index++;
+      renderQuestion();
+    }
+
+    function renderScore() {
+      app.innerHTML = `
+        <h1>🏁 Game Over</h1>
+        <p>👏 ${user}, your final score is <b>${score}</b> out of ${riddles.length}.</p>
+        <button onclick="renderQuestion()">🔄 Play Again</button>
+        <button onclick="renderLogin()">🚪 Sign Out</button>
+      `;
+    }
+
+    renderLogin();
+  </script>
+</body>
+</html>
